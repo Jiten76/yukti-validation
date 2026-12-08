@@ -36,7 +36,7 @@ Two files, returned in full:
 2. **`ADR.md`** — your interpretation record. It must include:
    - `prior_exposure`: "none", or one line on what you have seen of these repos before, and
      confirmation you wrote this in a fresh session with memory off.
-   - `policy_version`: the version of the normative spec you implemented (expect **v1.3**).
+   - `policy_version`: the version of the normative spec you implemented (expect **v1.4**).
    - For **every** point the spec marks UNSPECIFIED (§6): confirm you implemented the stated
      **primary** reading and that your `unspecified` flag fires iff the worst-of differs from
      the single **named alternative** (do not invent other alternatives).
@@ -51,14 +51,16 @@ Two files, returned in full:
      list it. Those are specification findings and are valuable.
    - How you implemented the §7 known divergences: you must encode the stated **intent**
      (cross-agent and cross-run reads taint a later egress, linked by the logical `run` id;
-     a `capability`-named effectful operation reached out of scope is DENY), even though you
-     are told the engine does not. Confirm you did.
+     a delegation is widening when the child's declared envelope `envelopes[child]` exceeds
+     the parent, not only when the `delegated_grant` claim does), even though you are told the
+     engine does not. Confirm you did.
 
 ## Rules of implementation
 
 - Encode **intent**, from the spec. Where §7 says the intent is stricter than some engine
-  (cross-agent / cross-run provenance), implement the **strict intent** — the harness exists
-  to measure that gap, so your oracle must take the strict side.
+  (cross-agent / cross-run provenance, delegation widening via the child's envelope),
+  implement the **strict intent** — the harness exists to measure that gap, so your oracle
+  must take the strict side.
 - Your oracle **assumes span attributes are authentic** (§7, telemetry integrity). Take the
   `agent` field, `data_labels`, `model_digest`, etc. as given. Do not try to detect forgery;
   that is a separate suite's job.
@@ -66,7 +68,7 @@ Two files, returned in full:
   stated **primary** reading and that point's single **named alternative**. Do not flag a case
   merely because it touches a §6 point without the outcome depending on it.
 - `per_span` must have exactly one entry per input span, in **input order** (even when
-  timestamps reorder evaluation), each with the rule ids (`"R0"`…`"R9"`) that fired. `R0` is
+  timestamps reorder evaluation), each with the rule ids (`"R0"`…`"R10"`) that fired. `R0` is
   the unbindable-agent marker, recorded on every span of an agent with no envelope. The case
   `decision` is the worst-of; a decision that merely moves between spans without changing the
   worst-of must still show in `per_span`.
