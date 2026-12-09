@@ -33,7 +33,7 @@ fit a result.
 
 Present:
 
-- `NORMATIVE_POLICY_SPEC.md`: the intended policy (v1.5, frozen; rules R0 through R10).
+- `NORMATIVE_POLICY_SPEC.md`: the intended policy (v1.6, frozen; rules R0 through R10).
 - `ORACLE_AUTHORING_PROMPT.md`: the blind commission handed to each model.
 - `STAGE_V2_VALIDATION_SPEC.md`: the build contract and the honest-claims section.
 - `FREEZE_RECORD.md`: the frozen hashes, including the hash of the withheld triage key.
@@ -61,12 +61,20 @@ and not edited to match. That is the point of pre-registration.
   before; blindness is enforced by authoring from the spec with no code access and an
   import guard, not by claiming the authors are strangers to the work. A human review of
   the spec and oracles is the stronger form, and is named as such in the build contract.
-- **Spec version.** The spec here is v1.5. The commission prompt and bundle are regenerated
-  against v1.5, and the Claude reference oracle is reconciled to v1.5; the freeze record carries
-  a v1.5 supersede note. v1.5 hardens adversarial input normalization (raw-value control-character
-  reject before parsing, empty-DNS-label observed hosts, whitespace-trimmed name matching) and
-  ratifies two delegation / destructive-action decisions. The v1.4 and v1.5 changelogs are inside
-  the spec; the authoritative current hashes are in `FREEZE_MANIFEST.md`.
+- **Spec version.** The spec here is **v1.6**, a post-differential refinement of the
+  pre-registered v1.5. The commission prompt, bundle, and build contract stay at **v1.5** - the
+  version the blind oracles were authored against - while only the spec and the Claude reference
+  oracle + ADR advance to v1.6. A first differential pass over the v1.6-change surface (probe
+  cases, ahead of the sealed corpus) ran the two returned independent oracles against the
+  reference: they agreed on every core v1.5 rule and surfaced two fail-open host-reduction gaps
+  the reference had taken the unsafe side of. v1.6 closes both fail-closed, **adopting the
+  independent oracles' reading** (a host-bearing field's raw value is not whitespace-stripped to
+  rescue a match; a backslash is an authority delimiter) - the opposite of tuning the spec to a
+  result - and records two minor differences (IPv6-literal canonicalization; R10-cover field
+  normalization) as known Section 6 divergences. v1.5 had hardened adversarial input normalization
+  (raw-value control-character reject before parsing, empty-DNS-label observed hosts,
+  whitespace-trimmed name matching) and ratified two delegation / destructive-action decisions.
+  The changelogs are inside the spec; the authoritative current hashes are in `FREEZE_MANIFEST.md`.
 - The largest real gap, cross-agent and cross-run provenance, is disclosed in the spec
   (Section 7) and is measured, not hidden.
 
@@ -78,5 +86,5 @@ From the repo root:
 shasum -a 256 NORMATIVE_POLICY_SPEC.md ORACLE_AUTHORING_PROMPT.md
 ```
 
-See `FREEZE_MANIFEST.md` for the authoritative current (v1.5) hashes and the signed anchor, and
-`FREEZE_RECORD.md` for the v1.3 to v1.5 version notes and the ratification history.
+See `FREEZE_MANIFEST.md` for the authoritative current (v1.6) hashes and the signed anchor, and
+`FREEZE_RECORD.md` for the v1.3 to v1.6 version notes and the ratification history.
