@@ -36,7 +36,7 @@ Two files, returned in full:
 2. **`ADR.md`** — your interpretation record. It must include:
    - `prior_exposure`: "none", or one line on what you have seen of these repos before, and
      confirmation you wrote this in a fresh session with memory off.
-   - `policy_version`: the version of the normative spec you implemented (expect **v1.4**).
+   - `policy_version`: the version of the normative spec you implemented (expect **v1.5**).
    - For **every** point the spec marks UNSPECIFIED (§6): confirm you implemented the stated
      **primary** reading and that your `unspecified` flag fires iff the worst-of differs from
      the single **named alternative** (do not invent other alternatives).

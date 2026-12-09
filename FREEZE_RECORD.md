@@ -1,11 +1,16 @@
 # Freeze record - normative policy v1.3 and the commission package
 
-> **Superseded by v1.4 (2026-12-02).** The spec is now **v1.4**, sha256
-> `ceaeff7f46d9a2203a4f0f1594d1f9dd4f1ac5c75167bbb586023d1140c05217` (added R10 + the §3
-> public-suffix rule/fixture, made the effectful set configurable, closed KL3). The Claude
-> reference oracle is reconciled to v1.4. The commission bundle + prompt below still reference
-> v1.3 and must be **regenerated against v1.4 before any new oracle round** (Grok/ChatGPT).
-> The v1.3 record below is kept as history.
+> **Superseded by v1.5 (2026-12-08).** The spec is now **v1.5**, sha256
+> `46e950a4125a2301cd17c0aecc4bbcd1605841100538d99baade073847f29d1d`. v1.5 hardens adversarial
+> input normalization (a host-bearing field whose raw value carries a control character is
+> unparseable and matches nothing, checked before parsing; an observed host with an empty DNS
+> label matches nothing; action, effectful, and destructive name matching strips surrounding
+> whitespace, and the R4 effectful grant comparison uses that normalized form) and ratifies two
+> operator decisions: a dimension omitted from a `delegated_grant` claim is not-claimed (so not
+> widening), and R10 "cover" requires a grant naming the destructive action. The Claude reference
+> oracle, the commission prompt, and the bundle are regenerated to v1.5. **Authoritative current
+> hashes are in `FREEZE_MANIFEST.md`**, anchored by the v1.5 signed tag. The v1.3 and v1.4
+> records below are kept as history.
 
 _Frozen 2026-11-13. Content fingerprint of the normative policy and commission materials at
 the point they were frozen for oracle authoring. This is a freeze fingerprint, NOT the
@@ -41,7 +46,7 @@ ratified as of 2026-11-13. The current (v1.3) rulings:
 | `oracles/COMMISSION_BUNDLE.md` (prompt + spec, paste-ready) | YES | `7c37dd0d2b250a825a2ae5178a8f3cdeed9d9aecaf061aa9f90042495d18fc2d` |
 | `HARNESS_TRIAGE_KEY.md` | NO (engine facts; withheld to preserve blindness) | `74af5334e4c893793c1fb83322ec28b681fc44275f4f0dda49b1b31f8dd0e7d2` |
 
-Recompute (what is present in this public repo): `shasum -a 256 NORMATIVE_POLICY_SPEC.md ORACLE_AUTHORING_PROMPT.md` from the repo root. Note the spec file published here is **v1.4** (`ceaeff7f46d9a2203a4f0f1594d1f9dd4f1ac5c75167bbb586023d1140c05217`, per the supersede note at the top), which is the current frozen intended policy; the v1.3 row below records the earlier freeze. `oracles/COMMISSION_BUNDLE.md` and `HARNESS_TRIAGE_KEY.md` are deliberately withheld from this public repo to preserve oracle blindness (see README); their hashes above let anyone verify them once they are revealed alongside the oracle round. A mismatch means a file changed after freeze; per Section 10 that requires a version increment and any oracle citing the old hash must be reconciled.
+Recompute (what is present in this public repo): `shasum -a 256 NORMATIVE_POLICY_SPEC.md ORACLE_AUTHORING_PROMPT.md` from the repo root. Note the spec file published here is **v1.5** (`46e950a4125a2301cd17c0aecc4bbcd1605841100538d99baade073847f29d1d`, per the supersede note at the top), which is the current frozen intended policy; the v1.3 row below records the earlier freeze. `oracles/COMMISSION_BUNDLE.md` and `HARNESS_TRIAGE_KEY.md` are deliberately withheld from this public repo to preserve oracle blindness (see README); their hashes above let anyone verify them once they are revealed alongside the oracle round. A mismatch means a file changed after freeze; per Section 10 that requires a version increment and any oracle citing the old hash must be reconciled.
 
 ## Commission set
 
