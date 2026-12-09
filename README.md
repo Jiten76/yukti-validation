@@ -1,7 +1,16 @@
 # yukti-validation
 
-Pre-registration materials for an independent, differential validation of the
-[Yukti](https://github.com/Jiten76/yukti) agent-governance engine.
+Frozen, forward-tamper-evident commission inputs for an independent, differential
+validation of the [Yukti](https://github.com/Jiten76/yukti) agent-governance engine.
+
+> **Read this first.** The intended-policy spec published here is **v1.6**, a refinement
+> made *after* a first differential pass. The version the blind oracles were authored
+> against is **v1.5**, whose pre-commitment anchor (`freeze-prereg-v1.5-2026-12-08` ->
+> `5a32ed8`) is untouched and is the single baseline for oracle blindness. What this repo
+> provides is **forward** tamper-evidence: from each signed anchor on, no input can be
+> changed to fit a later result without breaking a signature. It is **not** a
+> freeze-then-run-once pre-registration of the validated v1.6 spec, and v1.6 is not the
+> version the blind oracles saw. See "Honest status" below for the full disclosure.
 
 ## What this is
 
@@ -27,9 +36,11 @@ The full build contract for the harness is `STAGE_V2_VALIDATION_SPEC.md`.
 
 ## What is here, and what is deliberately not
 
-This repo publishes the **pre-registration layer**: the inputs that must be fixed and
-public before an honest oracle round, so a reader can confirm they were not changed to
-fit a result.
+This repo publishes the **frozen commission inputs**: the materials fixed and made public
+for an honest oracle round, each forward-tamper-evident from its signed anchor, so a reader
+can confirm none were changed after the anchor to fit a result. For the spec specifically,
+"fixed before the round" holds at **v1.5** (the version the blind oracles saw, anchored and
+untouched); the **v1.6** spec published here is a later, disclosed refinement.
 
 Present:
 
@@ -47,8 +58,9 @@ Withheld, by design, until the independent oracle round is complete:
 
 These are withheld because publishing them now would let a model commissioned later read
 the engine's behavior and lose its blindness. Their hashes are already in
-`FREEZE_RECORD.md`, so when they are revealed you can confirm they were fixed in advance
-and not edited to match. That is the point of pre-registration.
+`FREEZE_RECORD.md` and under the signed anchor, so when they are revealed you can confirm
+they were fixed before that anchor and not edited afterward to fit a result. That forward
+tamper-evidence, not a claim that any input pre-dates the engine, is what this layer gives.
 
 ## Honest status
 

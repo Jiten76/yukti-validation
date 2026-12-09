@@ -50,7 +50,13 @@ ratified as of 2026-11-13. The current (v1.3) rulings:
 
 Recompute (what is present in this public repo): `shasum -a 256 NORMATIVE_POLICY_SPEC.md ORACLE_AUTHORING_PROMPT.md` from the repo root. Note the spec file published here is **v1.6** (`0685c2b8db97ba19f1a37a4982ce1c48445dda5d60588f12dfccb43bafa589e3`, per the supersede note at the top), which is the current frozen intended policy; the prompt stays at v1.5 as the as-commissioned artifact; the v1.3 row below records the earliest freeze. `oracles/COMMISSION_BUNDLE.md` and `HARNESS_TRIAGE_KEY.md` are deliberately withheld from this public repo to preserve oracle blindness (see README); their hashes above let anyone verify them once they are revealed alongside the oracle round. A mismatch means a file changed after freeze; per Section 10 that requires a version increment and any oracle citing the old hash must be reconciled.
 
-## Commission set
+## Commission set (historical v1.3 plan; superseded by the v1.5 commission)
+
+> **Superseded.** This section records the original 2026-11-13 **v1.3** commission plan. The
+> blind oracles were ultimately authored against **v1.5** (anchor `freeze-prereg-v1.5-2026-12-08`
+> -> `5a32ed8`), which is the single baseline for oracle blindness. The `policy_version: v1.3`
+> and "against v1.3" wording below is the as-planned text kept as history; for what the returned
+> oracles actually saw, read v1.5. `FREEZE_MANIFEST.md` carries the authoritative state.
 
 Each oracle author receives exactly the two frozen files (spec + prompt), concatenated as
 `oracles/COMMISSION_BUNDLE.md`. They do NOT receive `HARNESS_TRIAGE_KEY.md`, the repositories,
