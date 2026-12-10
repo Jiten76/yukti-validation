@@ -54,7 +54,7 @@ independently verifiable from this date" is claimed.
 | `NORMATIVE_POLICY_SPEC.md` | v1.6 ★ | `0685c2b8db97ba19f1a37a4982ce1c48445dda5d60588f12dfccb43bafa589e3` |
 | `STAGE_V2_VALIDATION_SPEC.md` (build contract) | — (stays v1.5) | `fd09045c101642d26916da1b30ab89c1c345477149544c1088a1a8b876f07a6f` |
 | `ORACLE_AUTHORING_PROMPT.md` | v1.5 (as-commissioned) | `06e19913ed12bc6c997fc5155bfdcc6fe80310570c5aa75994ad37ef583e064e` |
-| `README.md` | narrative (living) | `c023801688e68ef0c4d7f7ec30c14cfe32fe3a696943005660f8924209bf464a` |
+| `README.md` | narrative (living) | `77b406ac1d6dfa3c03031da5ad190a53234708b8cf1f216c79f4dbf93ab04e9c` |
 | `AUTHORS.md` | — | `285ad8163062b9d86ba0b60306778fa8b77fc24a521ef29aa93df2532527a92b` |
 | `FREEZE_RECORD.md` | v1.3-v1.6 notes (narrative, living) | `fb2491832037f12240a9dcfc78cc01953d79c3abc6e51e8b86d1882f7b67fcda` |
 

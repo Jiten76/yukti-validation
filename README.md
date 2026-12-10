@@ -103,8 +103,8 @@ See `FREEZE_MANIFEST.md` for the authoritative current (v1.6) hashes and the sig
 
 ## Part of a portfolio
 
-<!-- S8 canonical family block — owner-ratified LOCKED 2026-12-10 (reviews/CREDIBILITY_DECISIONS_LOCKED.md §2). One identical block across every repo; one-liners verbatim, do not drift. -->
-**The portfolio — seven repos, one idea:**
+<!-- S8 canonical family block - owner-ratified LOCKED 2026-12-10 (reviews/CREDIBILITY_DECISIONS_LOCKED.md §2). One identical block across every repo; one-liners verbatim, do not drift. -->
+**The portfolio - seven repos, one idea:**
 - **[yukti](https://github.com/Jiten76/yukti)** govern: catches an agent doing what it was never sanctioned to do (unsanctioned egress, excessive agency, identity fabrication), judged from the trace against a per-run task envelope.
 - **[sakshi](https://github.com/Jiten76/sakshi)** attest: reconciles what an agent reported against what its environment independently proves.
 - **[pramana](https://github.com/Jiten76/pramana)** assess: deterministic Zero-Trust maturity scoring over real yukti/sakshi evidence.
