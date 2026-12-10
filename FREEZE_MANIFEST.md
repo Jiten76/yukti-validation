@@ -1,7 +1,7 @@
 # Freeze manifest — yukti-validation, v1.6 refinement (post-differential)
 
 > **PENDING RE-ANCHOR (2026-12-09).** Two descriptive files, `README.md` and `FREEZE_RECORD.md`,
-> were corrected for honesty after the credibility audit (findings S10 / S14): their prose now
+> were corrected for honesty after the credibility audit (findings S10 / S14 / S8): their prose now
 > states plainly that the validated v1.6 spec is a post-differential refinement and not the version
 > the blind oracles saw, and that the single blindness baseline is the untouched v1.5 anchor. Their
 > updated hashes are in the table below, so the per-file check (Verify step 4) still passes. Because
@@ -54,7 +54,7 @@ independently verifiable from this date" is claimed.
 | `NORMATIVE_POLICY_SPEC.md` | v1.6 ★ | `0685c2b8db97ba19f1a37a4982ce1c48445dda5d60588f12dfccb43bafa589e3` |
 | `STAGE_V2_VALIDATION_SPEC.md` (build contract) | — (stays v1.5) | `fd09045c101642d26916da1b30ab89c1c345477149544c1088a1a8b876f07a6f` |
 | `ORACLE_AUTHORING_PROMPT.md` | v1.5 (as-commissioned) | `06e19913ed12bc6c997fc5155bfdcc6fe80310570c5aa75994ad37ef583e064e` |
-| `README.md` | narrative (living) | `4353d70f90238f5d08f9cf6dbf8a755cb79bd6b48a194ed8138fad5c4ffa11d5` |
+| `README.md` | narrative (living) | `c023801688e68ef0c4d7f7ec30c14cfe32fe3a696943005660f8924209bf464a` |
 | `AUTHORS.md` | — | `285ad8163062b9d86ba0b60306778fa8b77fc24a521ef29aa93df2532527a92b` |
 | `FREEZE_RECORD.md` | v1.3-v1.6 notes (narrative, living) | `fb2491832037f12240a9dcfc78cc01953d79c3abc6e51e8b86d1882f7b67fcda` |
 
