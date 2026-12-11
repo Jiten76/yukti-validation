@@ -12,7 +12,8 @@
 > -> `5a32ed8`, untouched); the commission prompt, bundle, and build contract stay at v1.5 as the
 > as-commissioned artifacts, and only the spec and the Claude reference oracle + ADR advance to v1.6.
 > **Authoritative current hashes are in `FREEZE_MANIFEST.md`**, anchored by the v1.6 signed tag
-> `freeze-refine-v1.6-2026-12-08`. The v1.3, v1.4, and v1.5 records below are kept as history.
+> `freeze-refine-v1.6-reanchor-2026-12-11` (a narrative-only re-anchor of
+> `freeze-refine-v1.6-2026-12-08`). The v1.3, v1.4, and v1.5 records below are kept as history.
 
 _Frozen 2026-11-13. Content fingerprint of the normative policy and commission materials at
 the point they were frozen for oracle authoring. This is a freeze fingerprint, NOT the

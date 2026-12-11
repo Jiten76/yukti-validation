@@ -1,18 +1,19 @@
 # Freeze manifest — yukti-validation, v1.6 refinement (post-differential)
 
-> **PENDING RE-ANCHOR (2026-12-09).** Two descriptive files, `README.md` and `FREEZE_RECORD.md`,
-> were corrected for honesty after the credibility audit (findings S10 / S14 / S8): their prose now
-> states plainly that the validated v1.6 spec is a post-differential refinement and not the version
-> the blind oracles saw, and that the single blindness baseline is the untouched v1.5 anchor. Their
-> updated hashes are in the table below, so the per-file check (Verify step 4) still passes. Because
-> this manifest changed, the `freeze-refine-v1.6-2026-12-08` tag now records the PRE-correction
-> manifest hash, so Verify step 2 will intentionally mismatch until one new signed anchor is cut as
-> part of the next coordinated release (the "freeze once, then run" step). The v1.5 blindness anchor
-> (`freeze-prereg-v1.5-2026-12-08` -> `5a32ed8`) and every blind-oracle input are untouched. This
-> correction is narrative only: no spec, prompt, bundle, oracle, or engine-fact hash changed.
+> **Re-anchored 2026-12-11 (narrative-only).** After the credibility audit (findings S10 / S14 / S8),
+> two descriptive files, `README.md` and `FREEZE_RECORD.md`, were corrected for honesty: their prose
+> now states plainly that the validated v1.6 spec is a post-differential refinement and not the version
+> the blind oracles saw, and that the single blindness baseline is the untouched v1.5 anchor. Their new
+> hashes are in the table below. Because that changed this manifest, it is re-anchored by one new
+> SSH-signed tag, `freeze-refine-v1.6-reanchor-2026-12-11`, whose message records this manifest's hash.
+> The earlier `freeze-refine-v1.6-2026-12-08` tag is kept, not moved: it still verifies, and the hash it
+> records matches the pre-correction manifest exactly as it stands at that tag's own commit (`f7ce6d0`).
+> No spec, prompt, bundle, oracle, or engine-fact hash changed, and the v1.5 blindness anchor
+> (`freeze-prereg-v1.5-2026-12-08` -> `5a32ed8`) is untouched.
 
-**Anchored 2026-12-08; spec refined to v1.6 after the first differential pass.** This manifest is
-anchored out of band by an SSH-signed git tag (`freeze-refine-v1.6-2026-12-08`) whose message records
+**Anchored 2026-12-08; spec refined to v1.6 after the first differential pass; re-anchored 2026-12-11
+after narrative-only corrections.** This manifest is anchored out of band by an SSH-signed git tag
+(`freeze-refine-v1.6-reanchor-2026-12-11`; first anchored as `freeze-refine-v1.6-2026-12-08`) whose message records
 `sha256(FREEZE_MANIFEST.md)`, signed by the trust-root key
 `SHA256:H7P0E5VGLTFE3/1sLrzFUiwXZ0q9FZ6Jyklpz0+xv3E` and verifiable offline with `git verify-tag`
 against `github.com/Jiten76/evidence-anchors/allowed_signers` (the one-stop trust root). From that
@@ -45,7 +46,7 @@ whose hashes appear here — can be changed to fit a later result without breaki
 repository carries no dated pre-history, so ordering cannot be proven; only "fixed, signed, and
 independently verifiable from this date" is claimed.
 
-## Frozen inputs (sha256, files as they stand 2026-12-08)
+## Frozen inputs (sha256, files as they stand 2026-12-08; `README.md` and `FREEZE_RECORD.md` as corrected 2026-12-09 to 2026-12-11)
 
 ### Public (present in github.com/Jiten76/yukti-validation)
 
@@ -56,7 +57,7 @@ independently verifiable from this date" is claimed.
 | `ORACLE_AUTHORING_PROMPT.md` | v1.5 (as-commissioned) | `06e19913ed12bc6c997fc5155bfdcc6fe80310570c5aa75994ad37ef583e064e` |
 | `README.md` | narrative (living) | `77b406ac1d6dfa3c03031da5ad190a53234708b8cf1f216c79f4dbf93ab04e9c` |
 | `AUTHORS.md` | — | `285ad8163062b9d86ba0b60306778fa8b77fc24a521ef29aa93df2532527a92b` |
-| `FREEZE_RECORD.md` | v1.3-v1.6 notes (narrative, living) | `fb2491832037f12240a9dcfc78cc01953d79c3abc6e51e8b86d1882f7b67fcda` |
+| `FREEZE_RECORD.md` | v1.3-v1.6 notes (narrative, living) | `ed21d67af0bd780035eb026c0794b6f2566195ca2949c7b006f714153b5e101d` |
 
 ### Withheld, by design, until the differential is published (hashes published here; content not)
 
@@ -166,12 +167,17 @@ engine-check has not been run; it will be finalized, with the triage key, before
 ## Verify (offline, from a fresh clone)
 
 ```sh
-# 1) the v1.6 refinement anchor verifies against the pinned trust root
-git verify-tag freeze-refine-v1.6-2026-12-08   # -> Good "git" signature ... SHA256:H7P0E5…
+# 1) the current v1.6 anchor (the 2026-12-11 re-anchor) verifies against the pinned trust root
+git verify-tag freeze-refine-v1.6-reanchor-2026-12-11   # -> Good "git" signature ... SHA256:H7P0E5...
 
 # 2) the tag message records this manifest's hash; recompute it and compare
-git cat-file -p freeze-refine-v1.6-2026-12-08 | grep -o 'sha256(FREEZE_MANIFEST.md)=[0-9a-f]*'
+git cat-file -p freeze-refine-v1.6-reanchor-2026-12-11 | grep -o 'sha256(FREEZE_MANIFEST.md)=[0-9a-f]*'
 shasum -a 256 FREEZE_MANIFEST.md
+
+# 2b) the earlier v1.6 anchor still verifies against the pre-correction manifest at its own commit
+git verify-tag freeze-refine-v1.6-2026-12-08
+git cat-file -p freeze-refine-v1.6-2026-12-08 | grep -o 'sha256(FREEZE_MANIFEST.md)=[0-9a-f]*'
+git show freeze-refine-v1.6-2026-12-08:FREEZE_MANIFEST.md | shasum -a 256
 
 # 3) the v1.5 pre-registration anchor (the oracles' blindness baseline) still verifies, untouched
 git verify-tag freeze-prereg-v1.5-2026-12-08
