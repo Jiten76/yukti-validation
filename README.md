@@ -47,18 +47,22 @@ Present:
 - `NORMATIVE_POLICY_SPEC.md`: the intended policy (v1.6, frozen; rules R0 through R10).
 - `ORACLE_AUTHORING_PROMPT.md`: the blind commission handed to each model.
 - `STAGE_V2_VALIDATION_SPEC.md`: the build contract and the honest-claims section.
-- `FREEZE_RECORD.md`: the frozen hashes, including the hash of the withheld triage key.
+- `FREEZE_MANIFEST.md`: the authoritative current hashes, including the hashes of every withheld
+  file, anchored by a signed tag.
+- `FREEZE_RECORD.md`: the version notes and ratification history behind the freezes.
+- `VERIFY.md`: how a stranger with a fresh clone checks all of this in about 15 minutes.
 
 Withheld, by design, until the independent oracle round is complete:
 
 - the harness triage key (the engine's actual behavior at each divergence point),
+- the engine-check instruments and their outputs (the runs the triage key rests on),
 - the engine-findings tracker,
 - the reference oracle implementation and its decision record,
 - the differential run results.
 
 These are withheld because publishing them now would let a model commissioned later read
 the engine's behavior and lose its blindness. Their hashes are already in
-`FREEZE_RECORD.md` and under the signed anchor, so when they are revealed you can confirm
+`FREEZE_MANIFEST.md` and under the signed anchor, so when they are revealed you can confirm
 they were fixed before that anchor and not edited afterward to fit a result. That forward
 tamper-evidence, not a claim that any input pre-dates the engine, is what this layer gives.
 
@@ -92,7 +96,9 @@ tamper-evidence, not a claim that any input pre-dates the engine, is what this l
 
 ## Reproduce the freeze
 
-From the repo root:
+Follow `VERIFY.md`: it checks every freeze tag against the pinned trust root, recomputes every
+public hash in the manifest, and confirms which files are published and which are held. The quickest
+spot check, from the repo root:
 
 ```sh
 shasum -a 256 NORMATIVE_POLICY_SPEC.md ORACLE_AUTHORING_PROMPT.md
