@@ -107,6 +107,10 @@ shasum -a 256 NORMATIVE_POLICY_SPEC.md ORACLE_AUTHORING_PROMPT.md
 See `FREEZE_MANIFEST.md` for the authoritative current (v1.6) hashes and the signed anchor, and
 `FREEZE_RECORD.md` for the v1.3 to v1.6 version notes and the ratification history.
 
+## Success criteria for the whole portfolio
+
+[`criteria/`](criteria/) holds the portfolio's exit criteria and one command that checks them: `criteria/criteria.py` clones the five public repos and prints PASS, FAIL or MANUAL for every criterion. On 2026-12-19 it gave 27 PASS, 0 FAIL and 11 MANUAL (the MANUAL items need a person). See [`criteria/README.md`](criteria/README.md) to run it.
+
 ## Part of a portfolio
 
 <!-- S8 canonical family block - owner-ratified LOCKED 2026-12-10 (reviews/CREDIBILITY_DECISIONS_LOCKED.md §2). One identical block across every repo; one-liners verbatim, do not drift. -->
