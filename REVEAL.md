@@ -42,7 +42,9 @@ sha256 HARNESS_TRIAGE_KEY_2026-11-12_v1.3.md   # 74af5334... (Superseded table)
 
 Every line must say `OK`, and the superseded edition must hash to its Superseded-table row.
 `git verify-tag freeze-triage-v1.6-2026-12-15` (trust root in `VERIFY.md`, Step 2) confirms the
-manifest those rows live in was signed on 2026-12-15.
+manifest those rows live in was signed on 2026-12-15. The reveal itself is anchored by the
+signed tag `reveal-differential-2026-12-21`, which points at the reveal commit and records the
+same manifest hash: `git verify-tag reveal-differential-2026-12-21`.
 
 ## What this does and does not claim - stated plainly
 

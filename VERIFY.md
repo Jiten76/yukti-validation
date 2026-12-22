@@ -25,13 +25,14 @@ nothing in the held set was edited between the freeze and the reveal.
 ```sh
 git clone https://github.com/Jiten76/yukti-validation.git
 cd yukti-validation
-git tag -l 'freeze-*'
+git tag -l 'freeze-*' 'reveal-*'
 ```
 
 You should see these tags, oldest first: `freeze-prereg-v1.4-2026-12-08`,
 `freeze-prereg-v1.4-commission-2026-12-08`, `freeze-prereg-v1.5-2026-12-08`,
-`freeze-refine-v1.6-2026-12-08`, `freeze-refine-v1.6-reanchor-2026-12-11`, and the current anchor
-`freeze-triage-v1.6-2026-12-15`.
+`freeze-refine-v1.6-2026-12-08`, `freeze-refine-v1.6-reanchor-2026-12-11`, the current freeze
+anchor `freeze-triage-v1.6-2026-12-15`, and the reveal anchor `reveal-differential-2026-12-21`
+(the signed tag on the 2026-12-21 commit that published the held files, see `REVEAL.md`).
 
 ## Step 2. Get the trust root and check its fingerprint (2 minutes)
 
@@ -56,7 +57,7 @@ of `FREEZE_MANIFEST.md` as it stands at that tag's own commit.
 
 ```sh
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
-for t in $(git tag -l 'freeze-*'); do
+for t in $(git tag -l 'freeze-*' 'reveal-*'); do
   sig=$(git verify-tag "$t" 2>&1 | grep -o 'Good "git" signature.*ED25519 key SHA256:[^ ]*' || echo "BAD SIGNATURE")
   rec=$(git cat-file -p "$t" | grep -o 'sha256(FREEZE_MANIFEST.md)=[0-9a-f]*' | cut -d= -f2)
   act=$(git show "$t:FREEZE_MANIFEST.md" | sha256 | cut -d' ' -f1)
