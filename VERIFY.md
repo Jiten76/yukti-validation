@@ -7,14 +7,15 @@ standard tools, you can confirm three things:
    from the trust-root key, and the manifest hash it records matches the manifest at that tag's commit.
 2. **Every published file is exactly the frozen file.** Each file in the manifest's Public table
    hashes to its recorded value.
-3. **What is held is really held.** Every withheld file listed in the manifest is absent from the whole
-   repository history. Every other file in the repository is in the Public table, apart from the
-   manifest itself and the two attestation files it names (`VERIFY.md` and `FREEZE_MANIFEST.md.ots`).
+3. **What was held stayed held until the reveal, then opened unchanged.** Every withheld file listed
+   in the manifest is absent from history up to and including the signed anchor's commit, and the
+   copy revealed on 2026-12-21 (see `REVEAL.md`) hashes to the row the anchor signed.
 
-Held files (the triage key, the engine-check runs, the oracles, the dev-run results) are not here on
-purpose: publishing them before the differential would let a later oracle author see the engine's
-behavior. You cannot read them yet. What you can confirm now is that their hashes are fixed under a
-signature, so when they are revealed they can be checked against the hashes signed today.
+The held files (the triage key, the engine-check runs, the oracles, the dev-run results) were
+withheld while an oracle commission was open, because publishing them would have let a later oracle
+author see the engine's behavior. They were revealed on 2026-12-21. What you confirm now is that
+their hashes were fixed under the 2026-12-15 signature and that the revealed bytes match it, so
+nothing in the held set was edited between the freeze and the reveal.
 
 **You need:** git 2.34 or later (SSH signature support), `ssh-keygen`, `curl`, `awk`, and `shasum` or
 `sha256sum`. Run the steps in order in one shell (`sh`, `bash` or `zsh`).
@@ -54,11 +55,11 @@ For each tag: the signature must be Good, and the manifest hash the tag records 
 of `FREEZE_MANIFEST.md` as it stands at that tag's own commit.
 
 ```sh
-SHA="shasum -a 256"; command -v sha256sum >/dev/null 2>&1 && SHA=sha256sum
+sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
 for t in $(git tag -l 'freeze-*'); do
   sig=$(git verify-tag "$t" 2>&1 | grep -o 'Good "git" signature.*ED25519 key SHA256:[^ ]*' || echo "BAD SIGNATURE")
   rec=$(git cat-file -p "$t" | grep -o 'sha256(FREEZE_MANIFEST.md)=[0-9a-f]*' | cut -d= -f2)
-  act=$(git show "$t:FREEZE_MANIFEST.md" | $SHA | cut -d' ' -f1)
+  act=$(git show "$t:FREEZE_MANIFEST.md" | sha256 | cut -d' ' -f1)
   [ -n "$rec" ] && [ "$rec" = "$act" ] && m="manifest OK" || m="MANIFEST MISMATCH"
   echo "$t: $m; $sig"
 done
@@ -74,7 +75,11 @@ git rev-parse 'freeze-triage-v1.6-2026-12-15^{commit}' HEAD   # the two lines mu
 ```
 
 If the repository has moved on since this freeze, the two differ. Then run
-`git checkout freeze-triage-v1.6-2026-12-15` and continue from Step 4.
+`git checkout freeze-triage-v1.6-2026-12-15` and continue from Step 4; for Step 5, return to
+`main` (`git checkout main`), because the reveal lives in commits after the anchor. The two
+narrative files the manifest marks "living" (`README.md`, `FREEZE_RECORD.md`) may have moved on
+`main` since the anchor; their Step 4 rows are checked at the anchor's own commit, and each
+re-anchor supersedes their rows, as the manifest's Superseded table shows.
 
 ## Step 4. Recompute every public hash (2 minutes)
 
@@ -84,31 +89,47 @@ This reads the manifest's Public table and checks each file against its row.
 awk '/^### /{sec=$2} /^\| `/{n=split($0,a,"`"); h=""; for(i=2;i<=n;i+=2) if (length(a[i])==64 && a[i] !~ /[^0-9a-f]/) h=a[i]; if (h!="") print sec, a[2], h}' \
   FREEZE_MANIFEST.md > ../manifest_rows.txt
 grep '^Public ' ../manifest_rows.txt | while read -r sec f h; do
-  [ "$($SHA "$f" | cut -d' ' -f1)" = "$h" ] && echo "OK        $f" || echo "MISMATCH  $f"
+  [ "$(sha256 "$f" | cut -d' ' -f1)" = "$h" ] && echo "OK        $f" || echo "MISMATCH  $f"
 done
 ```
 
 Every line must say `OK`. The manifest lists the public files in the Public table, the held files in
 the Withheld, Engine-check and Received tables, and old hashes in the Superseded table.
 
-## Step 5. Confirm what is published and what is held (2 minutes)
+## Step 5. Confirm the held files stayed held, then opened unchanged (2 minutes)
+
+The held files were revealed on 2026-12-21 (`REVEAL.md`). Two things must both be true: no held
+file appears anywhere in history up to the signed anchor, and the revealed copy of each hashes to
+the row the anchor signed. Run this on current `main` (not on the Step 3 tag checkout):
 
 ```sh
-# every held file must be absent from the whole history, not just from the current commit
-git log --all --format= --name-only | sort -u > ../ever_published.txt
+# 5a) every held file is absent from all history up to and including the anchor's commit
+git log freeze-triage-v1.6-2026-12-15 --format= --name-only | sort -u > ../pre_reveal.txt
 grep -E '^(Withheld,|Engine-check|Received) ' ../manifest_rows.txt | while read -r sec f h; do
-  grep -qxF "$f" ../ever_published.txt && echo "PUBLISHED (unexpected)  $f" || echo "held      $f"
+  grep -qxF "$f" ../pre_reveal.txt && echo "PUBLISHED EARLY (bad)   $f" || echo "held until reveal  $f"
 done
 
-# every file in the repository must be in the Public table, except three: the manifest itself
-# (the signed tag records its hash, checked in Step 3) and the two attestation files the manifest
+# 5b) the revealed copy of each held file hashes to the row signed on 2026-12-15
+grep -E '^(Withheld,|Engine-check|Received) ' ../manifest_rows.txt | while read -r sec f h; do
+  [ "$(sha256 "$f" | cut -d' ' -f1)" = "$h" ] && echo "OK        $f" || echo "MISMATCH  $f"
+done
+
+# 5c) the superseded triage-key edition, kept byte-for-byte, matches its Superseded-table row
+sha256 HARNESS_TRIAGE_KEY_2026-11-12_v1.3.md   # must be 74af5334e4c893793c1fb83322ec28b681fc44275f4f0dda49b1b31f8dd0e7d2
+
+# 5d) at the anchor's own commit, every file was in the Public table, except the manifest itself
+# (its hash is in the signed tag, checked in Step 3) and the two attestation files the manifest
 # names as outside its hash (VERIFY.md, FREEZE_MANIFEST.md.ots)
 grep '^Public ' ../manifest_rows.txt | awk '{print $2}' | sort > ../public_rows.txt
-git ls-files | grep -vxF -e FREEZE_MANIFEST.md -e VERIFY.md -e FREEZE_MANIFEST.md.ots \
-  | sort | comm -23 - ../public_rows.txt   # prints nothing if all accounted for
+git ls-tree -r --name-only freeze-triage-v1.6-2026-12-15 \
+  | grep -vxF -e FREEZE_MANIFEST.md -e VERIFY.md -e FREEZE_MANIFEST.md.ots \
+  | grep -v '^\.github/' | sort | comm -23 - ../public_rows.txt   # prints nothing if all accounted for
 ```
 
-Every held line must say `held`, and the last command must print nothing.
+Every 5a line must say `held until reveal`, every 5b line `OK`, 5c must print the stated hash, and
+5d must print nothing. Files added to `main` after the anchor (the revealed files, `REVEAL.md`, the
+`criteria/` runner) are outside the anchor's inventory on purpose; the revealed ones are covered by
+5b, and the rest are narrative or tooling with no frozen claim.
 
 ## Step 6 (optional). Check the engine the triage key was confirmed against (3 minutes)
 

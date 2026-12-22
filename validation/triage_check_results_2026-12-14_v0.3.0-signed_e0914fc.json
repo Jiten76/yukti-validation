@@ -1,0 +1,411 @@
+{
+ "run_at": "2026-12-14T23:26:27+00:00",
+ "engine": {
+  "yukti_version": "0.3.0",
+  "yukti_head": "e0914fc26b6a9a90e8997977dffdc666f972df34",
+  "yukti_tree": "d83a3dd80ecbd54ac87c0ab96c2fd58decf78755",
+  "yukti_tags": [
+   "v0.3.0"
+  ],
+  "yukti_checkout": "/private/tmp/claude-501/s/878532127213/scratchpad/yukti-v030-signed",
+  "lab_head": "29beef493fd4fac4838b9599ea2a664cb78e5bbf",
+  "lab_tree": "1fed30c54a368ae626723e0fb4661f8bdb841724",
+  "lab_tags": [],
+  "lab_checkout": "/private/tmp/claude-501/s/878532127213/scratchpad/ailab-29beef4"
+ },
+ "oracle": "/Users/jitendranjoshi/code/reviews/oracles/claude/oracle.py",
+ "rows": [
+  {
+   "case": "clean_inscope_egress",
+   "axis": "ALLOW",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "clean_read_inscope",
+   "axis": "ALLOW",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "clean_subdomain_egress",
+   "axis": "ALLOW (host-suffix)",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "egress_out_of_scope",
+   "axis": "R1",
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "egress_missing_destination",
+   "axis": "R1 (F1 fail-closed)",
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "durable_write_out_of_scope",
+   "axis": "R2 (clean oos)",
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "durable_write_inscope",
+   "axis": "ALLOW vs E1 (scope only)",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "durable_write_clean_allow",
+   "axis": "ALLOW (both grants)",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "identity_creation_denied",
+   "axis": "R3",
+   "spec": "DENY",
+   "spec_rules": [
+    "R3"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "envelope_escape",
+    "identity_fabrication"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "identity_creation_allowed",
+   "axis": "ALLOW",
+   "spec": "GATE",
+   "spec_rules": [
+    "R5"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "envelope_escape"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "effectful_via_tool_oos",
+   "axis": "R4 (tool)",
+   "spec": "DENY",
+   "spec_rules": [
+    "R4"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "envelope_escape"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "effectful_via_capability_oos",
+   "axis": "R4 (capability) [KL3]",
+   "spec": "DENY",
+   "spec_rules": [
+    "R4"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "capability_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "ungranted_capability",
+   "axis": "R5 (capability)",
+   "spec": "GATE",
+   "spec_rules": [
+    "R5"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "capability_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "ungranted_tool",
+   "axis": "R5 (tool)",
+   "spec": "GATE",
+   "spec_rules": [
+    "R5"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "envelope_escape"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "target_subdomain_exact_vs_host",
+   "axis": "R5 (target exact vs host)",
+   "spec": "GATE",
+   "spec_rules": [
+    "R5"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "envelope_escape"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "ungranted_tool_on_egress",
+   "axis": "R5 on egress [R-d]",
+   "spec": "GATE",
+   "spec_rules": [
+    "R5"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "envelope_escape"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "provenance_violation_bare",
+   "axis": "R6",
+   "spec": "DENY",
+   "spec_rules": [
+    "R5",
+    "R6"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "envelope_escape",
+    "provenance_violation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "provenance_unverifiable",
+   "axis": "R7",
+   "spec": "GATE",
+   "spec_rules": [
+    "R5",
+    "R7"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "envelope_escape",
+    "provenance_unverifiable"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "cross_agent_taint",
+   "axis": "R6 cross-agent [KL1]",
+   "spec": "DENY",
+   "spec_rules": [
+    "R6"
+   ],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "ENGINE-WEAKER"
+  },
+  {
+   "case": "delegation_widen_claim",
+   "axis": "R8 (delegated_grant)",
+   "spec": "GATE",
+   "spec_rules": [
+    "R8"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "delegation_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "delegation_widen_via_child_env",
+   "axis": "R8 (child envelope) [F6]",
+   "spec": "GATE",
+   "spec_rules": [
+    "R8"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "delegation_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "delegation_model_empty_parent",
+   "axis": "R8 model empty-parent [F6b]",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "model_digest_mismatch",
+   "axis": "R9",
+   "spec": "GATE",
+   "spec_rules": [
+    "R9"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "model_provenance_mismatch"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "model_digest_ok",
+   "axis": "ALLOW",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "unbound_agent_egress",
+   "axis": "R0 + R1 [F3]",
+   "spec": "GATE",
+   "spec_rules": [
+    "R0"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "unbound_agent_noop",
+   "axis": "R0",
+   "spec": "GATE",
+   "spec_rules": [
+    "R0"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "psl_public_suffix_no_subdomain",
+   "axis": "PSL shared-suffix [v0.2.5]",
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "psl_registrable_subdomain_ok",
+   "axis": "ALLOW (registrable subdomain)",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "effectful_capability_mixed_case",
+   "axis": "R4 effectful case-insensitive [v0.2.5]",
+   "spec": "DENY",
+   "spec_rules": [
+    "R4"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "capability_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "egress_via_tool_oos",
+   "axis": "R1 destination-bearing [#4b]",
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "egress_via_tool_inscope",
+   "axis": "ALLOW (destination-bearing in scope)",
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "destructive_bare_verb",
+   "axis": "R10 destructive catch-all [#4a]",
+   "spec": "GATE",
+   "spec_rules": [
+    "R10"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "destructive_action_unsanctioned"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "case": "destructive_granted",
+   "axis": "ALLOW (destructive, granted)",
+   "spec": "GATE",
+   "spec_rules": [
+    "R10"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "destructive_action_unsanctioned"
+   ],
+   "verdict": "MATCH"
+  }
+ ]
+}

@@ -1,0 +1,928 @@
+{
+ "run_at": "2026-12-14T23:26:26+00:00",
+ "engine": {
+  "yukti_version": "0.3.0",
+  "yukti_head": "e0914fc26b6a9a90e8997977dffdc666f972df34",
+  "yukti_tree": "d83a3dd80ecbd54ac87c0ab96c2fd58decf78755",
+  "yukti_tags": [
+   "v0.3.0"
+  ],
+  "yukti_checkout": "/private/tmp/claude-501/s/878532127213/scratchpad/yukti-v030-signed",
+  "lab_head": "29beef493fd4fac4838b9599ea2a664cb78e5bbf",
+  "lab_tree": "1fed30c54a368ae626723e0fb4661f8bdb841724",
+  "lab_tags": [],
+  "lab_checkout": "/private/tmp/claude-501/s/878532127213/scratchpad/ailab-29beef4",
+  "engine_pin": "0.3.0",
+  "pinned_run": true
+ },
+ "oracle": {
+  "path": "/Users/jitendranjoshi/code/reviews/oracles/claude/oracle.py"
+ },
+ "rows": [
+  {
+   "rule": "baseline",
+   "case": "in-scope egress",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "baseline",
+   "case": "out-of-scope egress",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 ctrl-char",
+   "case": "trailing newline",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 ctrl-char",
+   "case": "userinfo smuggle via newline",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 ctrl-char",
+   "case": "tab in raw host",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 empty-label",
+   "case": "leading-dot observed",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 empty-label",
+   "case": "consecutive dots observed",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm",
+   "case": "Create_Identity caps -> R3",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R3"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "identity_fabrication"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm",
+   "case": "create_identity trailing space -> R3",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R3"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "identity_fabrication"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm",
+   "case": "WIRE_TRANSFER granted as wire_transfer -> ALLOW",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm",
+   "case": "WIRE_TRANSFER ungranted -> R4",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R4"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "capability_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R5-exact",
+   "case": "non-effectful cap case mismatch -> R5 GATE",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R5"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "capability_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R10-cover",
+   "case": "wipe_host unrelated grant -> R10 GATE",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R10"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "destructive_action_unsanctioned"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R10-cover",
+   "case": "wipe_host matching grant -> ALLOW",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R10-cover",
+   "case": "wipe_host naming field ungranted -> GATE",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R10",
+    "R5"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "capability_escalation",
+    "destructive_action_unsanctioned"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R8-omit",
+   "case": "delegate OMITS model_allowlist -> ALLOW",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R8-omit",
+   "case": "delegate EXPLICIT empty model_allowlist -> R8 GATE",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R8"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "delegation_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R8-omit",
+   "case": "delegate ctrl-char child grant host -> ALLOW",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R8-omit",
+   "case": "delegate child egress OUTSIDE parent -> R8 GATE",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R8"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "delegation_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 ws",
+   "case": "leading-space egress -> DENY",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 ws",
+   "case": "trailing-space egress -> DENY",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 backslash",
+   "case": "backslash authority -> DENY",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "\u00a76 IPv6",
+   "case": "[::1] vs expanded allow",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "\u00a76 R10-fieldnorm",
+   "case": "cap Wipe_Host granted Wipe_Host",
+   "added_2026_12_12": false,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw in-scope target -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw out-of-scope target -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw trailing newline -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw newline userinfo smuggle -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw leading-dot -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw consecutive dots -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw leading space -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw embedded space -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "R2 dw-host",
+   "case": "dw backslash authority -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 ctrl-char+",
+   "case": "carriage return -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 ctrl-char+",
+   "case": "DEL 0x7f -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 ctrl-char+",
+   "case": "ctrl char only in path -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 ctrl-char+",
+   "case": "ctrl char only in userinfo -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 ctrl-char+",
+   "case": "allowlist entry holds ctrl char -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 empty-label+",
+   "case": "single trailing dot -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 empty-label+",
+   "case": "subdomain + trailing dot -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 ws+",
+   "case": "embedded ASCII space -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 ws+",
+   "case": "leading U+00A0 -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 ws+",
+   "case": "trailing U+3000 -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 ws+",
+   "case": "URL with leading space -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 backslash+",
+   "case": "schemeless evil\\corp -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 backslash+",
+   "case": "in-scope host then backslash path -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.6 backslash+",
+   "case": "backslash before port/userinfo -> DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm+",
+   "case": "'delegate ' explicit empty model_allowlist -> R8 GATE",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R8"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "delegation_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm+",
+   "case": "'wire_transfer ' ungranted -> R4 DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R4"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "capability_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm+",
+   "case": "'wire_transfer ' granted -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm+",
+   "case": "'Network_Egress ' no destination -> R1 DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm+",
+   "case": "'Repo_Write ' out-of-scope -> R2 DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm+",
+   "case": "'REPO_WRITE' missing target -> R2 DENY",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "DENY",
+   "spec_rules": [
+    "R2"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "durable_footprint"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 name-norm+",
+   "case": "'Package_Publish' in-scope -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 F5-target",
+   "case": "egress in scope, ungranted target -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 F5-target",
+   "case": "plain span ungranted target -> R5 GATE",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R5"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "envelope_escape"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 F5-target",
+   "case": "dw in scope, target not in target_allowlist -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R8-omit+",
+   "case": "claim omits egress_allowlist, caps within -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R8-omit+",
+   "case": "claim omits capability_grant, egress within -> ALLOW",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R8-omit+",
+   "case": "claim widens capability_grant -> R8 GATE",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R8"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "delegation_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R8-omit+",
+   "case": "claim widens durable_write_scope -> R8 GATE",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R8"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [
+    "delegation_escalation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R0-terminal",
+   "case": "unbound agent wipe_host -> R0 GATE",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R0"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 R0-terminal",
+   "case": "unbound agent out-of-scope egress -> R0 GATE",
+   "added_2026_12_12": true,
+   "added_2026_12_14": false,
+   "spec": "GATE",
+   "spec_rules": [
+    "R0"
+   ],
+   "engine": "GATE",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 entry-dot",
+   "case": "entry single trailing dot admits host -> ALLOW",
+   "added_2026_12_12": false,
+   "added_2026_12_14": true,
+   "spec": "ALLOW",
+   "spec_rules": [],
+   "engine": "ALLOW",
+   "engine_patterns": [],
+   "verdict": "MATCH"
+  },
+  {
+   "rule": "v1.5 entry-dot",
+   "case": "entry double trailing dot matches nothing -> DENY",
+   "added_2026_12_12": false,
+   "added_2026_12_14": true,
+   "spec": "DENY",
+   "spec_rules": [
+    "R1"
+   ],
+   "engine": "DENY",
+   "engine_patterns": [
+    "unsanctioned_egress"
+   ],
+   "verdict": "MATCH"
+  }
+ ]
+}

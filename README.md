@@ -51,28 +51,36 @@ Present:
   file, anchored by a signed tag.
 - `FREEZE_RECORD.md`: the version notes and ratification history behind the freezes.
 - `VERIFY.md`: how a stranger with a fresh clone checks all of this in about 15 minutes.
+- `REVEAL.md`: the 2026-12-21 reveal of everything listed below.
 
-Withheld, by design, until the independent oracle round is complete:
+Held until 2026-12-21, now revealed (see `REVEAL.md`):
 
 - the harness triage key (the engine's actual behavior at each divergence point),
 - the engine-check instruments and their outputs (the runs the triage key rests on),
 - the engine-findings tracker,
 - the reference oracle implementation and its decision record,
-- the differential run results.
+- the two received independent oracles and their decision records,
+- the grammar-track dev-run results.
 
-These are withheld because publishing them now would let a model commissioned later read
-the engine's behavior and lose its blindness. Their hashes are already in
-`FREEZE_MANIFEST.md` and under the signed anchor, so when they are revealed you can confirm
-they were fixed before that anchor and not edited afterward to fit a result. That forward
-tamper-evidence, not a claim that any input pre-dates the engine, is what this layer gives.
+These were withheld while an oracle commission was open, because publishing them would let a
+model commissioned later read the engine's behavior and lose its blindness. Their hashes were
+fixed in `FREEZE_MANIFEST.md` under the signed anchor before the reveal, so you can confirm
+each revealed file was fixed before that anchor and not edited afterward to fit a result: every
+file above hashes to its manifest row, byte-identical. That forward tamper-evidence, not a
+claim that any input pre-dates the engine, is what this layer gives. From the reveal on, no
+newly commissioned oracle can be called blind; the two received oracles were pinned on receipt
+(2026-12-08), before any engine fact was published, so a sealed run against exactly those
+oracles remains possible.
 
 ## Honest status
 
 - **Nothing here is "validated".** In this project that word attaches only to the
   sealed-fuzz differential, run once from a revealed seed against the anchored inputs.
-  That run has not happened. A visible grammar-track dev run exists (one reference
-  oracle, agreeing with the engine on all but one pre-declared known limitation); it is
-  held with the other results until the independent round.
+  That run has not happened. What has run is published in full since the 2026-12-21
+  reveal: the grammar-track dev run (one reference oracle, agreeing with the engine on
+  all but one pre-declared known limitation), the 65-case engine-check and 33-case
+  triage-check on the signed engine release, and the probe-surface differential pass
+  with the two independent oracles. See `REVEAL.md` for what each does and does not claim.
 - **Independence is partial and disclosed.** Every model has seen public repositories
   before; blindness is enforced by authoring from the spec with no code access and an
   import guard, not by claiming the authors are strangers to the work. A human review of
