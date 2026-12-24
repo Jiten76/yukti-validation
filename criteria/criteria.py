@@ -279,6 +279,12 @@ def i6(w: Path) -> tuple[str, str]:
     _, tags = sh("git tag --sort=-v:refname", cwd=w / "yukti")
     newest = next(t for t in tags.split() if re.fullmatch(r"v\d+\.\d+\.\d+", t))
     _, head = sh("git rev-parse HEAD", cwd=w / "yukti")
+    # Runner fix 2026-12-24 (no measurement change): the criterion asks for the current
+    # release pinned by commit hash, so the commit the newest tag points at must pass.
+    # Before, a correct pin failed as soon as main moved past the release.
+    rc, release = sh(f"git rev-parse --verify {newest}^{{commit}}", cwd=w / "yukti")
+    if rc:
+        return "FAIL", f"cannot resolve {newest} to a commit"
     out = []
     exempt = []
     for r in ("sakshi", "pramana"):
@@ -301,8 +307,8 @@ def i6(w: Path) -> tuple[str, str]:
             out.append(f"{r}: no yukti pin")
             continue
         pin = m.group(1)
-        if pin not in (newest, head.strip()):
-            out.append(f"{r} pins {pin}, newest is {newest}")
+        if pin not in (newest, release.strip(), head.strip()):
+            out.append(f"{r} pins {pin}, newest is {newest} ({release.strip()})")
         elif not re.fullmatch(r"[0-9a-f]{40}", pin):
             out.append(f"{r} pins tag {pin}, not a commit hash")
     note = f" ({', '.join(exempt)}: does not use Yukti, exempt)" if exempt else ""
