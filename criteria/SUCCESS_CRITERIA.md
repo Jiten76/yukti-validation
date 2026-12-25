@@ -145,6 +145,33 @@ A claim is done when its check passes from a fresh clone, not when the code is w
 End every session with: criteria advanced, checks run with output, anything left failing.
 ```
 
+## Status at 2026-12-25: Y1 closed by the owner (manual criterion)
+
+Y1's three clauses are met on the public record, and the owner signed the anchor:
+
+- **Ran on the frozen corpus:** all 33 cases of the pinned corpus ran through the pinned
+  engine (yukti v0.3.0, commit `e0914fc26b6a9a90e8997977dffdc666f972df34`, public adapter
+  `ce9a07a9de3c5b5b4ba3c443418526891d363358`) and three oracles: the two received independent
+  oracles (Grok, ChatGPT; authored blind against spec v1.5, pinned on receipt 2026-12-08) and
+  the Claude reference. Every pinned input was verified against its signed FREEZE_MANIFEST.md
+  row before the run; a rerun is row-identical.
+- **Every divergence classified and published:** 32 of 33 cases agree across all four
+  parties; the 1 divergence (cross_agent_taint: engine ALLOW, all three oracles DENY, R6) is classified
+  as the pre-declared known limitation KL1 in `validation/TRIAGE_2026-12-25.md`, exactly as the
+  triage key signed 2026-12-15 predicted. The independent oracles agree with the reference on
+  every case. Full tables: `validation/RESULTS.md`; raw rows: the results JSON beside it.
+- **Anchored:** commit `63ab66dc89fec887ce80a866d97c8054228aa5e4`, signed tag
+  `differential-2026-12-25` (verifies against the pinned trust root; its message records
+  sha256(FREEZE_MANIFEST.md)).
+
+Scope, stated plainly: the corpus is the frozen grammar track. The build contract's sealed-fuzz
+track (Part C/E: secret-seed corpus under a commit-reveal anchor) was never built, and the word
+"validated" stays unclaimed per that contract; `REVEAL.md` records both. Y1 as written
+("sealed differential against at least two independent oracles has run on the frozen corpus;
+every divergence is classified and published") is met by the run above, and the owner marks it
+satisfied with this entry. This entry changes no machine-checked row: criteria.py keeps Y1 as a
+MANUAL item, now answered by this dated record.
+
 ## Status at 2026-12-19 (criteria.py on yukti db0f68b, sakshi aabeabf, pramana fb35077, evidence-anchors 8890f3c, yukti-validation 2395264)
 
 PASS (27): I1, I2, I3, I4, I5, I6, I7 (test counts only; other README numbers not yet gated), I8, I9, KC2, KC6, Y4, E1, E2, V1, S2, P2, SC1, SC2, SC3, SC4, SC5, SC6, SC7, SC8, SC9, SC10.
