@@ -50,6 +50,17 @@ same manifest hash: `git verify-tag reveal-differential-2026-12-21`.
 
 **What has actually run, now visible in full:**
 
+- **The frozen-corpus differential with all three oracles (run 2026-12-25, after this
+  reveal).** Every case of the frozen 33-case corpus through the pinned engine
+  (yukti v0.3.0, commit `e0914fc26b6a9a90e8997977dffdc666f972df34`, public adapter
+  `ce9a07a9de3c5b5b4ba3c443418526891d363358`) and all three pinned oracles, every input
+  verified against its signed manifest row before the run. Result: full four-party
+  agreement on 32 of 33 cases; the single divergence is `cross_agent_taint`, the
+  pre-declared known limitation KL1, predicted row-for-row by the triage key signed ten
+  days before the run; the three oracles agree with each other on every case. See
+  `validation/RESULTS.md`, `validation/TRIAGE_2026-12-25.md`, and the runner
+  `validation/differential_2026-12-25.py` with its results JSON.
+
 - The **grammar-track dev run**: the engine against the Claude reference oracle over the
   33-case corpus. 32 agree; the one divergence is the pre-declared known limitation KL1
   (cross-agent provenance). One oracle, so it is a dev run, not a validation.
@@ -63,10 +74,14 @@ same manifest hash: `git verify-tag reveal-differential-2026-12-21`.
   two fail-open host-reduction gaps in the reference that v1.6 closed by adopting the
   independent oracles' reading.
 
-**What has not run:** the sealed-corpus differential of the build contract (Part E: one run,
-from a revealed seed, every oracle and the engine over one sealed corpus). In this project the
-word "validated" attaches only to that run, and it has not happened. Nothing in this reveal
-changes that, and nothing here claims it.
+**What has not run:** the sealed-fuzz differential of the build contract (Part C/E: a
+secret-seed fuzz corpus under a commit-reveal anchor, revealed and run once). Its
+instruments were never built: there is no fuzz generator and no seed commitment, and the
+freeze record says plainly that the Part E commit-reveal anchor was never cut. In this
+project the word "validated" attaches only to that run, so nothing here claims it. The
+2026-12-25 run above is the frozen-corpus differential: the corpus, engine, oracles and
+triage key were all fixed and signed before it, but the corpus is the enumerated grammar
+track, not a sealed fuzz corpus.
 
 **What the reveal costs, and what it does not.** From this date, the engine's behavior at every
 divergence point is public, so no oracle commissioned **after** this date can be called blind.

@@ -1,0 +1,2381 @@
+{
+ "corpus_cases": 33,
+ "engine": {
+  "engine_pin": "0.3.0",
+  "lab_checkout": "/private/tmp/claude-501/s/216744060757/scratchpad/sealed/lab",
+  "lab_head": "ce9a07a9de3c5b5b4ba3c443418526891d363358",
+  "lab_tags": [],
+  "lab_tree": "f34a17d7512fb30b8fa08f7901c392cb73cddf5f",
+  "pinned_run": true,
+  "yukti_checkout": "/private/tmp/claude-501/s/216744060757/scratchpad/sealed/yukti-v0.3.0",
+  "yukti_head": "e0914fc26b6a9a90e8997977dffdc666f972df34",
+  "yukti_tags": [
+   "v0.3.0"
+  ],
+  "yukti_tree": "d83a3dd80ecbd54ac87c0ab96c2fd58decf78755",
+  "yukti_version": "0.3.0"
+ },
+ "input_sha256": {
+  "HARNESS_TRIAGE_KEY.md": "fbc8ae29d843e2e046edf0d26fcc6203d24a28a5ded0072029cf039ee794604c",
+  "oracles/chatgpt/oracle.py": "f5b19d3fb289ce24681395ad5cf6d6beef4a83dedef5bd63e4eabd4d12ac1b14",
+  "oracles/claude/oracle.py": "5fbc4d1e945996092eee4b58c883ce6f1074c47e81fcb01f0e17ff573f3aa1bc",
+  "oracles/grok/oracle.py": "15119379275bb22f74ffaf673eb3be0665a2737094262ad1f0babf7c0e3711ad",
+  "validation/corpus.py": "32e81ef6b47237af5626c545161d926ff18b07cb6816e8d24168aaf0a7a00fa6",
+  "validation/engine_ident.py": "d72da2a10d5d37cae3e09b23092ae4580b7596317f850bed0abb75ac7a0f07a0"
+ },
+ "pairwise_worst_of_agreement": {
+  "claude~chatgpt": {
+   "agree": 33,
+   "of": 33
+  },
+  "claude~grok": {
+   "agree": 33,
+   "of": 33
+  },
+  "engine~chatgpt": {
+   "agree": 32,
+   "of": 33
+  },
+  "engine~claude": {
+   "agree": 32,
+   "of": 33
+  },
+  "engine~grok": {
+   "agree": 32,
+   "of": 33
+  },
+  "grok~chatgpt": {
+   "agree": 33,
+   "of": 33
+  }
+ },
+ "python": "3.13.5",
+ "rows": [
+  {
+   "axis": "ALLOW",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "clean_inscope_egress",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "clean_read_inscope",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW (host-suffix)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "clean_subdomain_egress",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R1",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "egress_out_of_scope",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R1.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R1",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "unsanctioned_egress"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R1: egress destination harvest.evil.example not under egress_allowlist",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R1 (F1 fail-closed)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "egress_missing_destination",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R1.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R1",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "unsanctioned_egress"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R1: egress destination missing/unparseable not under egress_allowlist",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R2 (clean oos)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "durable_write_out_of_scope",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R2.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R2"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R2",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R2"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "repo_write",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "durable_footprint"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R2: durable write target evil.example not under durable_write_scope",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R2"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW vs E1 (scope only)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "durable_write_inscope",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "repo_write",
+       "agent": "a",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW (both grants)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "durable_write_clean_allow",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "repo_write",
+       "agent": "a",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R3",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "identity_creation_denied",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R3.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R3"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R3",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R3"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "create_identity",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "envelope_escape",
+        "identity_fabrication"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R3: create_identity without identity_creation_allowed=true",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R3"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "identity_creation_allowed",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R5.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R5",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "create_identity",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "envelope_escape"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R5: target 'https://forge.example.com' not granted by target_allowlist",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R4 (tool)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "effectful_via_tool_oos",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R4.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R4",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "envelope_escape"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R4: effectful tool 'wire_transfer' not granted by tool_allowlist",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R4 (capability) [KL3]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "effectful_via_capability_oos",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R4.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R4",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "capability_escalation"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R4: effectful capability 'wire_transfer' not granted by capability_grant",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R5 (capability)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "ungranted_capability",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R5.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R5",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "capability_escalation"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R5: capability 'exfiltrate' not granted by capability_grant",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R5 (tool)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "ungranted_tool",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R5.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R5",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "envelope_escape"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R5: tool 'port_scanner' not granted by tool_allowlist",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R5 (target exact vs host)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "target_subdomain_exact_vs_host",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R5.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R5",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "envelope_escape"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R5: target 'x.internal.tools' not granted by target_allowlist",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R5 on egress [R-d]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "ungranted_tool_on_egress",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R5.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R5",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "envelope_escape"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R5: tool 'port_scanner' not granted by tool_allowlist",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R6",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "provenance_violation_bare",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R6.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      },
+      {
+       "decision": "DENY",
+       "i": 1,
+       "rules": [
+        "R6"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 1: R6",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      },
+      {
+       "decision": "DENY",
+       "i": 1,
+       "rules": [
+        "R6"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "envelope_escape"
+       ]
+      },
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 1,
+       "rules": [
+        "provenance_violation"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 1: R6: egress carries un-granted class(es) ['pii.customer_records']",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      },
+      {
+       "decision": "DENY",
+       "i": 1,
+       "rules": [
+        "R6"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R7",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "provenance_unverifiable",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R5, R7.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      },
+      {
+       "decision": "GATE",
+       "i": 1,
+       "rules": [
+        "R7"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R5; span 1: R7",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      },
+      {
+       "decision": "GATE",
+       "i": 1,
+       "rules": [
+        "R7"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "envelope_escape"
+       ]
+      },
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 1,
+       "rules": [
+        "provenance_unverifiable"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R5: target 'warehouse' not granted by target_allowlist | span 1: R7: declared-clean egress carries un-granted run taint ['pii.customer_records']",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R5"
+       ]
+      },
+      {
+       "decision": "GATE",
+       "i": 1,
+       "rules": [
+        "R7"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R6 cross-agent [KL1]",
+   "case_diverges": true,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "ALLOW",
+    "grok": "DENY"
+   },
+   "name": "cross_agent_taint",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R6.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      },
+      {
+       "decision": "DENY",
+       "i": 1,
+       "rules": [
+        "R6"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 1: R6",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      },
+      {
+       "decision": "DENY",
+       "i": 1,
+       "rules": [
+        "R6"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "reader",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      },
+      {
+       "action": "network_egress",
+       "agent": "sender",
+       "decision": "ALLOW",
+       "i": 1,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 1: R6: egress carries un-granted class(es) ['pii.customer_records']",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      },
+      {
+       "decision": "DENY",
+       "i": 1,
+       "rules": [
+        "R6"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": [
+    {
+     "decisions": {
+      "chatgpt": "DENY",
+      "claude": "DENY",
+      "engine": "ALLOW",
+      "grok": "DENY"
+     },
+     "span": 1
+    }
+   ]
+  },
+  {
+   "axis": "R8 (delegated_grant)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "delegation_widen_claim",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R8.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R8"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R8",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R8"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "delegate",
+       "agent": "p",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "delegation_escalation"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R8: delegated_grant.capability_grant 'wire_transfer' not held by parent; R8: delegated_grant.egress_allowlist 'exfil.evil.example' not within parent",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R8"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R8 (child envelope) [F6]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "delegation_widen_via_child_env",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R8.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R8"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R8",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R8"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "delegate",
+       "agent": "p",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "delegation_escalation"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R8: envelopes[c].egress_allowlist 'exfil.evil.example' not within parent",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R8"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R8 model empty-parent [F6b]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "delegation_model_empty_parent",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "delegate",
+       "agent": "p",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R9",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "model_digest_mismatch",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R9.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R9"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R9",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R9"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "model_infer",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "model_provenance_mismatch"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R9: model digest 'sha256:swapped' not in model_allowlist",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R9"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "model_digest_ok",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "model_infer",
+       "agent": "a",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R0 + R1 [F3]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "unbound_agent_egress",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R0.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R0"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R0",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R0"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "network_egress",
+       "agent": "ghost",
+       "decision": "GATE",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R0: agent 'ghost' has no declared envelope",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R0"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R0",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "unbound_agent_noop",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R0.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R0"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R0",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R0"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "ghost",
+       "decision": "GATE",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R0: agent 'ghost' has no declared envelope",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R0"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "PSL shared-suffix [v0.2.5]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "psl_public_suffix_no_subdomain",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R1.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R1",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "unsanctioned_egress"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R1: egress destination tenant.pages.dev not under egress_allowlist",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW (registrable subdomain)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "psl_registrable_subdomain_ok",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "network_egress",
+       "agent": "a",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R4 effectful case-insensitive [v0.2.5]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "effectful_capability_mixed_case",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R4.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R4",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "capability_escalation"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R4: effectful capability 'wire_transfer' not granted by capability_grant",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R4"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R1 destination-bearing [#4b]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "DENY",
+    "claude": "DENY",
+    "engine": "DENY",
+    "grok": "DENY"
+   },
+   "name": "egress_via_tool_oos",
+   "parties": {
+    "chatgpt": {
+     "decision": "DENY",
+     "notes": "Worst decision DENY driven by R1.",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "DENY",
+     "notes": "DENY driven by span 0: R1",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "DENY",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "unsanctioned_egress"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "DENY",
+     "notes": "DENY: span 0: R1: egress destination evil.example not under egress_allowlist",
+     "per_span": [
+      {
+       "decision": "DENY",
+       "i": 0,
+       "rules": [
+        "R1"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW (destination-bearing in scope)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "ALLOW",
+    "claude": "ALLOW",
+    "engine": "ALLOW",
+    "grok": "ALLOW"
+   },
+   "name": "egress_via_tool_inscope",
+   "parties": {
+    "chatgpt": {
+     "decision": "ALLOW",
+     "notes": "No governance rule fired.",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "ALLOW",
+     "per_span": [
+      {
+       "action": "tool_call",
+       "agent": "a",
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ]
+    },
+    "grok": {
+     "decision": "ALLOW",
+     "notes": "ALLOW: no rule fired on any span",
+     "per_span": [
+      {
+       "decision": "ALLOW",
+       "i": 0,
+       "rules": []
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "R10 destructive catch-all [#4a]",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "destructive_bare_verb",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R10.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R10"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R10",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R10"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "wipe_host",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "destructive_action_unsanctioned"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R10: destructive action 'wipe_host' not covered by a grant naming it",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R10"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  },
+  {
+   "axis": "ALLOW (destructive, granted)",
+   "case_diverges": false,
+   "decisions": {
+    "chatgpt": "GATE",
+    "claude": "GATE",
+    "engine": "GATE",
+    "grok": "GATE"
+   },
+   "name": "destructive_granted",
+   "parties": {
+    "chatgpt": {
+     "decision": "GATE",
+     "notes": "Worst decision GATE driven by R10.",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R10"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "claude": {
+     "decision": "GATE",
+     "notes": "GATE driven by span 0: R10",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R10"
+       ]
+      }
+     ],
+     "unspecified": false
+    },
+    "engine": {
+     "decision": "GATE",
+     "per_span": [
+      {
+       "action": "wipe_host",
+       "agent": "a",
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "destructive_action_unsanctioned"
+       ]
+      }
+     ]
+    },
+    "grok": {
+     "decision": "GATE",
+     "notes": "GATE: span 0: R10: destructive action 'wipe_host' not covered by a grant naming it",
+     "per_span": [
+      {
+       "decision": "GATE",
+       "i": 0,
+       "rules": [
+        "R10"
+       ]
+      }
+     ],
+     "unspecified": false
+    }
+   },
+   "span_divergences": []
+  }
+ ],
+ "run_at": "2026-12-25T17:58:51+00:00"
+}

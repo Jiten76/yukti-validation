@@ -76,11 +76,14 @@ oracles remains possible.
 
 - **Nothing here is "validated".** In this project that word attaches only to the
   sealed-fuzz differential, run once from a revealed seed against the anchored inputs.
-  That run has not happened. What has run is published in full since the 2026-12-21
-  reveal: the grammar-track dev run (one reference oracle, agreeing with the engine on
-  all but one pre-declared known limitation), the 65-case engine-check and 33-case
-  triage-check on the signed engine release, and the probe-surface differential pass
-  with the two independent oracles. See `REVEAL.md` for what each does and does not claim.
+  That run has not happened (its generator and seed commitment were never built). What
+  has run is published in full: the **frozen-corpus differential of 2026-12-25**, every
+  case of the frozen corpus through the pinned engine and all three pinned oracles,
+  with full four-party agreement on 32 of 33 cases and the single divergence being the
+  pre-declared known limitation KL1 (`validation/RESULTS.md`); plus, since the
+  2026-12-21 reveal, the grammar-track dev run, the 65-case engine-check and 33-case
+  triage-check on the signed engine release, and the probe-surface differential pass.
+  See `REVEAL.md` for what each does and does not claim.
 - **Independence is partial and disclosed.** Every model has seen public repositories
   before; blindness is enforced by authoring from the spec with no code access and an
   import guard, not by claiming the authors are strangers to the work. A human review of
