@@ -68,8 +68,9 @@ refuses to replay the evidence on another version, by design.
 - Yukti's tests across several hosts used containers on one laptop, not separate machines.
 - There is no speed claim for Yukti 0.8.0.
 - No approval has been signed with a real hardware security key.
-- Anumati has run only against simulated venues, with no live sandbox run. It misses its
-  speed target on the laptop it was measured on.
+- Anumati has had one live sandbox run: four orders on Alpaca paper trading, with simulated
+  money. Its other venues are simulated. It misses its speed target on the laptop it was
+  measured on.
 - The stack sends every payment through Anumati, but the venue is simulated and the signing
   keys are lab keys that anyone can derive. If a gateway worker is killed, a paid order can be
   missing from the gateway's own log; Anumati's receipt still names it.
