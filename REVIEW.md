@@ -70,8 +70,10 @@ refuses to replay the evidence on another version, by design.
 - No approval has been signed with a real hardware security key.
 - Anumati has run only against simulated venues, with no live sandbox run. It misses its
   speed target on the laptop it was measured on.
-- The stack does not call Anumati yet. Its four payment checks stay PENDING, and payments are
-  blocked. The stack runs Yukti 0.7.1, without the 0.8.0 data flow check.
+- The stack sends every payment through Anumati, but the venue is simulated and the signing
+  keys are lab keys that anyone can derive. If a gateway worker is killed, a paid order can be
+  missing from the gateway's own log; Anumati's receipt still names it.
+- The stack runs Yukti 0.7.1, without the 0.8.0 data flow check.
 
 Each repo lists its other limits.
 
