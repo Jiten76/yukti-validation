@@ -9,7 +9,7 @@ far were by AI models.
 | Repo | What it does | Review this |
 |---|---|---|
 | [yukti](https://github.com/Jiten76/yukti) | Judges what an AI agent did against what it was allowed to do: ALLOW, GATE (ask a human) or DENY | `main`. The release is `v0.8.0` |
-| [sakshi](https://github.com/Jiten76/sakshi) | Checks an agent's own account of a run against logs the agent did not write | `main`. The release is `v0.3.0` |
+| [sakshi](https://github.com/Jiten76/sakshi) | Checks an agent's own account of a run against logs the agent did not write | `main`. The release is `v0.3.1` |
 | [pramana](https://github.com/Jiten76/pramana) | Scores zero-trust controls from evidence, by fixed rules | `main` |
 | [anumati](https://github.com/Jiten76/anumati) | Decides whether an agent may move money, before it moves, with a receipt for each decision | `main` |
 | [reference-stack](https://github.com/Jiten76/reference-stack) | Runs the pieces together with real identity, storage and database components, on one machine | `main` |
@@ -45,10 +45,8 @@ Use a separate virtual environment for each repo. They pin different versions.
 | ai-security-lab | `pip install -e '.[dev]'`, then `pytest` | `README.md`, `REVIEW_GUIDE.md` |
 | evidence-anchors | signature checks | `VERIFY.md` |
 
-Sakshi installs Yukti 0.7.1, not 0.8.0, because its recorded evidence was made with that version.
-It refuses to replay the evidence on another version, by design. So it does not have the leak fixes
-of 0.8.0. Two rules of this repo's `criteria` check use the newest Yukti and fail until new runs are
-recorded: I6 (Sakshi pins it) and S2 (Sakshi's evidence replays on it).
+Sakshi installs Yukti 0.8.0, because its recorded evidence was made with that version. It
+refuses to replay the evidence on another version, by design.
 
 ## What we most want attacked
 
