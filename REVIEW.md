@@ -8,8 +8,8 @@ far were by AI models.
 
 | Repo | What it does | Review this |
 |---|---|---|
-| [yukti](https://github.com/Jiten76/yukti) | Judges what an AI agent did against what it was allowed to do: ALLOW, GATE (ask a human) or DENY | Branch `review/0.8.0`. Not released. The release is `v0.7.1` |
-| [sakshi](https://github.com/Jiten76/sakshi) | Checks an agent's own account of a run against logs the agent did not write | Branch `review/gateway-log`. The release is `v0.2.0` |
+| [yukti](https://github.com/Jiten76/yukti) | Judges what an AI agent did against what it was allowed to do: ALLOW, GATE (ask a human) or DENY | `main`. The release is `v0.8.0` |
+| [sakshi](https://github.com/Jiten76/sakshi) | Checks an agent's own account of a run against logs the agent did not write | `main`. The release is `v0.3.0` |
 | [pramana](https://github.com/Jiten76/pramana) | Scores zero-trust controls from evidence, by fixed rules | `main` |
 | [anumati](https://github.com/Jiten76/anumati) | Decides whether an agent may move money, before it moves, with a receipt for each decision | `main` |
 | [reference-stack](https://github.com/Jiten76/reference-stack) | Runs the pieces together with real identity, storage and database components, on one machine | `main` |
@@ -24,11 +24,9 @@ Needs git, Python 3.11 or newer, and `ssh-keygen`. The stack also needs Docker. 
 
 ```bash
 mkdir portfolio-review && cd portfolio-review
-for r in pramana anumati reference-stack ai-security-lab yukti-validation evidence-anchors agentic-risk-portfolio; do
+for r in yukti sakshi pramana anumati reference-stack ai-security-lab yukti-validation evidence-anchors agentic-risk-portfolio; do
   git clone "https://github.com/Jiten76/$r.git"
 done
-git clone -b review/0.8.0 https://github.com/Jiten76/yukti.git
-git clone -b review/gateway-log https://github.com/Jiten76/sakshi.git
 ```
 
 Keep them side by side: the stack reads Anumati's contract from `../anumati`.
@@ -39,7 +37,7 @@ Use a separate virtual environment for each repo. They pin different versions.
 
 | Repo | Commands | Guide |
 |---|---|---|
-| yukti | `pip install -e '.[dev]'`, then `pytest -q` | `VERIFY.md` covers the release. On the review branch, skip its step 2 |
+| yukti | `pip install -e '.[dev]'`, then `pytest -q` | `VERIFY.md` |
 | sakshi | `pip install -e '.[dev]'`, then `pytest -q` | `VERIFY.md` |
 | pramana | `pip install pyyaml jsonschema pytest`, then `python -m pytest tests/ -q` | `VERIFY.md` |
 | anumati | `pip install -c constraints.txt -e '.[dev]'`, then `make verify` (about an hour on two cores) | `docs/reperform.md` |
@@ -47,8 +45,9 @@ Use a separate virtual environment for each repo. They pin different versions.
 | ai-security-lab | `pip install -e '.[dev]'`, then `pytest` | `README.md`, `REVIEW_GUIDE.md` |
 | evidence-anchors | signature checks | `VERIFY.md` |
 
-Sakshi installs Yukti 0.7.1, because its recorded evidence was made with that version. It
-refuses to replay the evidence on another version, by design.
+Sakshi installs Yukti 0.7.1, not 0.8.0, because its recorded evidence was made with that version.
+It refuses to replay the evidence on another version, by design. So it does not have the leak fixes
+of 0.8.0, and the weekly check that asks for the newest Yukti (I6) fails until new runs are recorded.
 
 ## What we most want attacked
 
@@ -71,9 +70,11 @@ refuses to replay the evidence on another version, by design.
 - Anumati has had one live sandbox run: four orders on Alpaca paper trading, with simulated
   money. Its other venues are simulated. It misses its speed target on the laptop it was
   measured on.
-- The stack sends every payment through Anumati, but the venue is simulated and the signing
-  keys are lab keys that anyone can derive. If a gateway worker is killed, a paid order can be
-  missing from the gateway's own log; Anumati's receipt still names it.
+- The stack sends every payment through Anumati, but the venue and the bank are simulated. Each
+  service that signs has a key of its own, kept as a file, and whoever controls the computer can
+  read all of them. The three notaries run on that same computer, so they are not independent.
+- If a gateway worker is killed, a call can be missing from the gateway's own log until the
+  gateway is back. If its disk is lost, it stays missing; Anumati's receipts still name the orders.
 - The stack runs Yukti 0.7.1, without the 0.8.0 data flow check.
 
 Each repo lists its other limits.
@@ -81,6 +82,5 @@ Each repo lists its other limits.
 ## Report what you find
 
 Open an issue in the repo concerned with the commit you used, what you ran, what happened
-and what you expected. For a line of code in Yukti 0.8.0 or the Sakshi update, comment on its
-open pull request. Say whether you are a person or an AI model, and which one.
+and what you expected. Name the file and the line if it is about code. Say whether you are a person or an AI model, and which one.
 If you could not check something, say so.
