@@ -41,7 +41,7 @@ Use a separate virtual environment for each repo. They pin different versions.
 | sakshi | `pip install -e '.[dev]'`, then `pytest -q` | `VERIFY.md` |
 | pramana | `pip install pyyaml jsonschema pytest`, then `python -m pytest tests/ -q` | `VERIFY.md` |
 | anumati | `pip install -c constraints.txt -e '.[dev]'`, then `make verify` (about an hour on two cores) | `docs/reperform.md` |
-| reference-stack | `sh scripts/smoke.sh` (about 8 minutes after the images are built) | `README.md`, `LIMITS.md` |
+| reference-stack | `sh scripts/smoke.sh` (about 12 minutes after the images are built) | `README.md`, `LIMITS.md` |
 | ai-security-lab | `pip install -e '.[dev]'`, then `pytest` | `README.md`, `REVIEW_GUIDE.md` |
 | evidence-anchors | signature checks | `VERIFY.md` |
 
@@ -74,7 +74,8 @@ refuses to replay the evidence on another version, by design.
   read all of them. The three notaries run on that same computer, so they are not independent.
 - If a gateway worker is killed, a call can be missing from the gateway's own log until the
   gateway is back. If its disk is lost, it stays missing; Anumati's receipts still name the orders.
-- The stack runs Yukti 0.7.1, without the 0.8.0 data flow check.
+- The stack stops customer data before it leaves, but only data from tools marked as returning it.
+  A gateway that lost its disk can let one send out. `LIMITS.md` there has the details.
 
 Each repo lists its other limits.
 
