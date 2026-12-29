@@ -47,7 +47,8 @@ Use a separate virtual environment for each repo. They pin different versions.
 
 Sakshi installs Yukti 0.7.1, not 0.8.0, because its recorded evidence was made with that version.
 It refuses to replay the evidence on another version, by design. So it does not have the leak fixes
-of 0.8.0, and the weekly check that asks for the newest Yukti (I6) fails until new runs are recorded.
+of 0.8.0. Two rules of this repo's `criteria` check use the newest Yukti and fail until new runs are
+recorded: I6 (Sakshi pins it) and S2 (Sakshi's evidence replays on it).
 
 ## What we most want attacked
 
@@ -82,5 +83,6 @@ Each repo lists its other limits.
 ## Report what you find
 
 Open an issue in the repo concerned with the commit you used, what you ran, what happened
-and what you expected. Name the file and the line if it is about code. Say whether you are a person or an AI model, and which one.
+and what you expected. Name the file and the line if it is about code. Say whether you are a
+person or an AI model, and which one.
 If you could not check something, say so.
