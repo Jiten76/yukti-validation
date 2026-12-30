@@ -9,8 +9,8 @@ far were by AI models.
 | Repo | What it does | Review this |
 |---|---|---|
 | [yukti](https://github.com/Jiten76/yukti) | Judges what an AI agent did against what it was allowed to do: ALLOW, GATE (ask a human) or DENY | `main`. The release is `v0.8.0` |
-| [sakshi](https://github.com/Jiten76/sakshi) | Checks an agent's own account of a run against logs the agent did not write | `main`. The release is `v0.3.1` |
-| [pramana](https://github.com/Jiten76/pramana) | Scores zero-trust controls from evidence, by fixed rules | `main` |
+| [sakshi](https://github.com/Jiten76/sakshi) | Checks an agent's own account of a run against logs the agent did not write | `main`. The release is `v0.4.0` |
+| [pramana](https://github.com/Jiten76/pramana) | Scores zero-trust controls from evidence, by fixed rules | `main`. The release is `v0.1.0` |
 | [anumati](https://github.com/Jiten76/anumati) | Decides whether an agent may move money, before it moves, with a receipt for each decision | `main` |
 | [reference-stack](https://github.com/Jiten76/reference-stack) | Runs the pieces together with real identity, storage and database components, on one machine | `main` |
 | [ai-security-lab](https://github.com/Jiten76/ai-security-lab) | Attack examples, measured against Yukti | `main` |
