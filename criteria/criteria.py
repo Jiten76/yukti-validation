@@ -576,32 +576,45 @@ def sc10(w: Path) -> tuple[str, str]:
 
 @check("KC6")
 def kc6(w: Path) -> tuple[str, str]:
-    # Plant a key-holding gateway pinned to :latest next to a digest-pinned model and ask
+    # Plant a key-holding gateway pinned to :latest in an otherwise complete manifest and ask
     # Pramana's own assessor. The criterion: `latest` on a key-holding gateway is a finding.
+    # The manifest lists every MCP server the bundle allows, each pinned: Pramana 0.2.0 fails a
+    # manifest that leaves one out before it looks at the gateways. The same gateway pinned by
+    # digest must not be a finding, or the probe would pass for a reason of its own.
     import shutil
     base = w / "pramana/demo/bundles/01-foundation-clean"
-    tmp = Path(tempfile.mkdtemp()) / "kc6-bundle"
-    shutil.copytree(base, tmp)
     digest = "sha256:" + "a" * 64
-    (tmp / "artifact-manifest.json").write_text(json.dumps({
-        "model": {"ref": "models/agent-model", "digest": digest},
-        "gateways": [{"ref": "ghcr.io/example/llm-key-gateway:latest", "holds_keys": True}],
-        "key_gateways": [{"ref": "ghcr.io/example/llm-key-gateway:latest"}],
-    }))
-    code = (f"import sys; sys.path.insert(0, {str(w / 'pramana/tools')!r}); import assess as A, json; "
-            f"n, ctx = A.load_bundle(__import__('pathlib').Path({str(tmp)!r})); "
-            f"card = A.assess(A.load_catalog(), n, ctx); "
-            f"print(json.dumps([(cid, c['status'], c['reason']) for a in card['areas'].values() "
-            f"for cid, c in a['controls'].items()]))")
-    rc, out = sh(f"{sys.executable} -c {json.dumps(code)}", cwd=w / "pramana")
-    if rc:
-        return "ERROR", out[-300:]
-    rows = json.loads(out.strip().splitlines()[-1])
-    flagged = [r for r in rows if r[1] in ("fail", "not_achieved") and "gateway" in r[2].lower()]
-    return ("PASS" if flagged else "FAIL"), (
-        f"a key-holding gateway pinned to :latest is flagged by {[r[0] for r in flagged]}" if flagged else
-        "a key-holding gateway pinned to :latest is not flagged: Pramana's digest-pinning check covers "
-        "models, tools and MCP servers only")
+    servers = [{"name": s["name"], "ref": s["name"], "digest": digest}
+               for s in json.loads((base / "mcp-allowlist.json").read_text())["servers"]]
+
+    def findings(ref: str) -> list:
+        tmp = Path(tempfile.mkdtemp()) / "kc6-bundle"
+        shutil.copytree(base, tmp)
+        (tmp / "artifact-manifest.json").write_text(json.dumps({
+            "model": {"ref": "models/agent-model", "digest": digest},
+            "mcp_servers": servers,
+            "gateways": [{"ref": ref, "holds_keys": True}],
+            "key_gateways": [{"ref": ref}],
+        }))
+        code = (f"import sys; sys.path.insert(0, {str(w / 'pramana/tools')!r}); import assess as A, json; "
+                f"n, ctx = A.load_bundle(__import__('pathlib').Path({str(tmp)!r})); "
+                f"card = A.assess(A.load_catalog(), n, ctx); "
+                f"print(json.dumps([(cid, c['status'], c['reason']) for a in card['areas'].values() "
+                f"for cid, c in a['controls'].items()]))")
+        rc, out = sh(f"{sys.executable} -c {json.dumps(code)}", cwd=w / "pramana")
+        if rc:
+            raise RuntimeError(out[-300:])
+        return [r for r in json.loads(out.strip().splitlines()[-1]) if r[1] in ("fail", "not_achieved")]
+
+    name = "ghcr.io/example/llm-key-gateway"
+    flagged = [r for r in findings(f"{name}:latest") if f"{name}:latest" in r[2]]
+    clean = {r[0] for r in findings(f"{name}@{digest}")}
+    ids = [r[0] for r in flagged]
+    if not flagged:
+        return "FAIL", "a key-holding gateway pinned to :latest is not flagged"
+    if clean & set(ids):
+        return "FAIL", f"the same gateway pinned by digest is flagged too, by {sorted(clean & set(ids))}"
+    return "PASS", f"a key-holding gateway pinned to :latest is flagged by {ids}; the same one pinned by digest is not"
 
 
 @check("P2")

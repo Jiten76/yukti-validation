@@ -123,6 +123,8 @@ From the October 2026 incidents Wiz Research called ["Black October"](https://ww
 | KC5 | Custodian practices are scored | Pramana carries the eight custodian practices as controls, each tagged barrier or friction, with evidence; key scope and spend caps are barriers |
 | KC6 | Gateways that hold keys are pinned | Every key-holding gateway in a Pramana assessment is pinned by digest; `latest` is a finding |
 
+Status 2027-01-01: the KC6 probe is repaired; the criterion is unchanged. Against Pramana 0.2.0 the run on GitHub reported KC6 FAIL. Pramana was not at fault: the probe's manifest left out the MCP servers the bundle allows, and 0.2.0 fails such a manifest before it looks at the gateways, so its one finding did not name the gateway. The probe now plants a complete manifest, and also checks that the same gateway pinned by digest is not a finding. It passes on Pramana 0.1.0 and 0.2.0, and fails on a copy of 0.2.0 that no longer reads the gateway entries.
+
 Status 2026-12-19: KC2 and KC6 PASS; the I4 leak corpus reports 0 of 16 key shapes reaching the ledger (KC1 has no runner row of its own); KC3 to KC5 are MANUAL.
 
 Baseline 2026-12-12: KC2 PASS (only fixtures and AWS's published example key found). KC1 FAIL: of 16 shapes, 12 reach the ledger, including OpenAI project, Groq, xAI, OpenRouter, Hugging Face, Fireworks, Stripe and Google keys; only Anthropic, AWS, Basic auth and GitHub are caught (see I4). KC3 to KC6 not started.
